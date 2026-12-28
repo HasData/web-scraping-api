@@ -1,55 +1,49 @@
-declare enum ProxyType {
-  'datacenter',
-  'residential'
-}
-
-declare type CustomHeaders = {
-  [headerName: string]: string,
-}
-
-declare type ExtractionRules = {
-  [propertyName: string]: string,
-}
-
-declare type ScenarioStep = {
-  evaluate?: string,
-  click?: string,
-  wait?: number,
-  wait_for?: string,
-  wait_for_and_click?: string,
-  scroll_x?: number,
-  scroll_y?: number,
-  fill?: Array<string>
-}
-
-declare type ScrapeitCloudAPIParams = {
-  url: string,
-  screenshot?: boolean,
-  wait?: number,
-  wait_for?: string,
-  proxy_type?: string|ProxyType,
-  proxy_country?: string,
-  block_resources?: boolean,
-  block_urls?: Array<string>,
-  headers?: CustomHeaders,
-  extract_rules?: ExtractionRules
-  js_scenario?: Array<ScenarioStep>,
-  window_height?: number,
-  window_width?: number,
-}
-
-declare type ScrapeitCloudAPIResponse = {
-  screenshot?: string,
-  content: string,
-  headers?: Object,
-  cookies?: Array<Object>
-}
-
-declare class ScrapeitCloud {
-  private readonly apiKey: string;
+declare class WebScrapingAPI {
   constructor(apiKey: string);
 
-  scrape(params: ScrapeitCloudAPIParams): Promise<ScrapeitCloudAPIResponse>;
+  /** With one outputFormat (html, text or markdown) the result is a string: scrape<string>(...) */
+  scrape<T = WebScrapingAPI.ScrapeResponse>(params: WebScrapingAPI.ScrapeParams): Promise<T>;
 }
 
-export default ScrapeitCloud;
+declare namespace WebScrapingAPI {
+  type ScrapeParams = {
+    url: string
+    outputFormat?: Array<'html' | 'text' | 'markdown' | 'json'>
+    jsRendering?: boolean
+    autoMode?: boolean
+    proxyType?: 'datacenter' | 'residential'
+    proxyCountry?: string
+    headers?: Record<string, string>
+    wait?: number
+    waitFor?: string
+    screenshot?: boolean
+    blockResources?: boolean
+    blockAds?: boolean
+    blockUrls?: string[]
+    jsScenario?: Array<Record<string, any>>
+    extractRules?: Record<string, string>
+    aiExtractRules?: Record<string, any>
+    extractEmails?: boolean
+    extractLinks?: boolean
+    extractMeta?: boolean
+    includeOnlyTags?: string[]
+    excludeTags?: string[]
+    removeBase64Images?: boolean
+    /** Old snake_case names, such as proxy_country */
+    [oldName: string]: any
+  }
+
+  type ScrapeResponse = {
+    requestMetadata: Record<string, any>
+    content?: string
+    markdown?: string
+    text?: string
+    screenshot?: string
+    headers?: Record<string, string>
+    statusCode?: number
+    cookies?: Array<Record<string, any>>
+    [key: string]: any
+  }
+}
+
+export = WebScrapingAPI;

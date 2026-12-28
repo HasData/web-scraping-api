@@ -1,39 +1,40 @@
 {
-  "name": "@scrapeit-cloud/scrapeit-cloud-node-sdk",
-  "version": "1.0.5",
-  "description": "NodeJS SDK to interact with Scrape-it Cloud API",
-  "main": "src/index.js",
+  "name": "hasdata-web-scraping-api",
+  "version": "1.1.0",
+  "description": "Web scraping API client for Node.js: get any page as HTML, Markdown or JSON",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "consts.js",
+    "utils"
+  ],
   "scripts": {
-    "lint": "./node_modules/.bin/eslint .",
-    "lint:fix": "./node_modules/.bin/eslint . --fix",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Scrapeit-Cloud/scrapeit-cloud-node-sdk.git"
+    "url": "git+https://github.com/HasData/web-scraping-api.git"
+  },
+  "engines": {
+    "node": ">=14"
   },
   "keywords": [
-    "scraping",
-    "html",
-    "extraction",
-    "parsing",
-    "api",
-    "puppeteer",
-    "headless",
-    "captcha",
-    "bypass",
-    "residential",
-    "datacenter",
+    "web scraping",
+    "web scraping api",
+    "web scraper",
+    "scraper",
     "proxy",
-    "rotation",
-    "sdk"
+    "headless browser",
+    "hasdata"
   ],
-  "author": "Roman Milyushkevich <roman@scrape-it.cloud>",
+  "author": "HasData <info@hasdata.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Scrapeit-Cloud/scrapeit-cloud-node-sdk/issues"
+    "url": "https://github.com/HasData/web-scraping-api/issues"
   },
-  "homepage": "https://github.com/Scrapeit-Cloud/scrapeit-cloud-node-sdk#readme",
+  "homepage": "https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=web-scraping-api",
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^5.33.0",
     "@typescript-eslint/parser": "^5.33.0",
