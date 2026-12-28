@@ -1,5 +1,5 @@
 {
-  "name": "web-scraping-api",
+  "name": "hasdata-web-scraping-api",
   "version": "1.1.0",
   "description": "Web scraping API client for Node.js: get any page as HTML, Markdown or JSON",
   "main": "index.js",

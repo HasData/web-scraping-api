@@ -7,13 +7,13 @@ Get any web page as HTML, Markdown, text or JSON with the [Web Scraping API](htt
 ## Install
 
 ```bash
-npm install web-scraping-api
+npm install hasdata-web-scraping-api
 ```
 
 ## Quick start
 
 ```js
-const WebScrapingAPI = require('web-scraping-api');
+const WebScrapingAPI = require('hasdata-web-scraping-api');
 
 const client = new WebScrapingAPI('YOUR_API_KEY');
 
@@ -92,14 +92,14 @@ This package was `@scrapeit-cloud/scrapeit-cloud-node-sdk`, formerly Scrape-It.C
 
 ```bash
 npm uninstall @scrapeit-cloud/scrapeit-cloud-node-sdk
-npm install web-scraping-api
+npm install hasdata-web-scraping-api
 ```
 
 ```js
 // before
 const WebScrapingAPI = require('@scrapeit-cloud/scrapeit-cloud-node-sdk');
 // after
-const WebScrapingAPI = require('web-scraping-api');
+const WebScrapingAPI = require('hasdata-web-scraping-api');
 ```
 
 The parameters are now in camelCase, such as `proxyCountry`. The old names, such as `proxy_country`, still work, except `window_width` and `window_height`, which the API no longer has.
